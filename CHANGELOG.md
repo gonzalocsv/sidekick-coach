@@ -1,5 +1,86 @@
 # Changelog
 
+## 1.1.0 — 2026-12-22
+
+### The right name on every line
+- In Google Meet, names now come from Meet's own speaking indicator, the tile that lights up around whoever talks.
+  Captions are no longer needed for names. The People panel's list is read whenever it's open, so everyone in the
+  call is known, not only the faces on screen. Needs the Meet extension 1.2.0 (Chrome updates it on its own).
+- Teams and Zoom (web and, with the experimental setting on, the desktop apps) read the speaking tile first and
+  captions second. The desktop apps are checked twice a second during a call instead of every two seconds.
+- When the speaker changes mid-sentence, the line is split there, so one line no longer carries two people.
+- After the meeting, each voice takes the name the call app gave it most, and Sidekick remembers that voice for next
+  time. When only the speaker's tile behavior suggested a name (no clear indicator), it shows as "Name?" until you
+  confirm it: a guess is never shown as a fact.
+- Names are matched across the invite, the people in the call and your people files: "Maya Chen (Acme)", "Chen,
+  Maya" and "maya.chen@acme.example" are one person, and so are "Bill" and "William" when the rest of the name fits.
+  When you confirm a name, the spelling the call app used is added to that person's file as an alias (only that one
+  line changes, and only for someone you already have a file for).
+- The AI naming pass now reads only the lines that are still unnamed, and is skipped when the call app named 95 % of
+  the meeting. That saves one full-transcript call in most meetings.
+- Review › Transcript shows where names came from: "Names: 82 % from Meet · 10 % voice · 8 % unknown". When names
+  were off, it says why in plain words, with the fix ("the extension wasn't connected: open Chrome and turn on
+  Sidekick").
+
+### Who's who
+- A finished meeting now opens with a Who's who card: each voice, a short line it said, the name it got and why, and
+  the people from the call and the invite as buttons. One click names every line of that voice, and Sidekick
+  remembers it next time. The card hides once every voice has a confirmed name.
+
+### Recording you can trust
+- Echo cancellation is on: without headphones, the meeting playing from your speakers no longer counts as your voice.
+  It can also mean less of your microphone audio is sent for transcription.
+- Sidekick now listens to the call app only (Chrome, Safari, Zoom, Teams…) instead of everything your Mac plays, so a
+  video in another tab or a notification sound stays out of the transcript. If nothing is heard from the call app in the
+  first 45 seconds, Sidekick goes back to hearing the whole Mac. The audio helper changed for this: macOS may ask once more for
+  permission to record the screen and audio.
+- A meeting survives a crash or a quit: on the next launch, the after-meeting steps pick up where they stopped, the
+  meeting's temporary audio is cleaned up, and nothing that was said is lost.
+- If the backend stops during a meeting, the app restarts it (waiting a little longer each time), the HUD says
+  "Reconnecting…", and listening continues in the same meeting.
+- When you start listening, the HUD shows a three-second check: microphone, meeting audio and where names will come
+  from ("names (Meet)", or why not).
+
+### See what you pay
+- Live transcription is now counted in each meeting's cost. Before, the cost shown for a meeting left it out, so
+  earlier meetings show less than they really cost.
+- Optional spend notice (Settings › Appearance, off by default): the HUD tells you once when a meeting passes $0.50, $1, $2 or
+  $5. It reads Sidekick's own cost ledger on your Mac; nothing is sent anywhere.
+
+### Your own hotkeys
+- Settings › Hotkeys lists every global hotkey with Change and Reset. Click Change and press the new keys. Sidekick
+  refuses keys that would get in the way (one that types a character, ⌘ plus a single key that every app uses, or one
+  macOS keeps for itself), keys another action already has, and keys another app holds, and says which. The HUD's
+  hints, the menu-bar menu and the "Try it" step show your keys.
+
+### Setup in two minutes
+- Onboarding is now four steps: Welcome, your AI key, your microphone, meeting audio and the Meet extension on one
+  screen, and Done. Languages are detected from your profile or your first meeting.
+- Telling Sidekick about you, adding your people, practicing the HUD keys, picking a route and reviewing a meeting
+  you already had are now cards on the home screen. Each opens its own short flow and can be hidden. Click the
+  Sidekick name at the top left to get back to them. Calibrating your voice and the calendar are in Settings ›
+  Connections whenever you want them.
+- Safari's "Allow JavaScript from Apple Events" is a fallback Settings mentions for calls taken in Safari, not a setup
+  step.
+
+## 1.0.6 — 2026-12-22
+
+### Hotkeys that tell you why
+- In onboarding's "Try it" step and Settings › About › Hotkeys & tests, every hotkey now answers when you press it.
+  If another app already uses one (1Password's Quick Access uses ⌘⇧Space, for example), its row says so before you
+  press anything, with Check again to retry once that app lets go. If only the Sidekick window heard a key, the row
+  is marked in amber and explains that in a call another app or your keyboard layout would get that key first.
+  Before, such a row simply never got its ✓.
+- A plain key (1, 2, 3, 0 or 9) that macOS refused once is now tried again the next time it's needed.
+
+### One setup, not two
+- The first launch no longer opens the HUD's old setup sheet (pick audio devices, press ⌘⇧Space, two permissions)
+  next to onboarding. Onboarding covers all three. Finishing or skipping onboarding completes setup, and ⌘⇧Space
+  before setup opens onboarding instead of that sheet.
+- Settings › Audio no longer offers a meeting-audio device that Sidekick wasn't using: the meeting is heard straight
+  from macOS, so that section now shows just your microphone. A meeting-audio device appears only if you switched
+  capture to one, such as BlackHole.
+
 ## 1.0.5 — 2026-11-07
 
 ### Sidekick in the Dock

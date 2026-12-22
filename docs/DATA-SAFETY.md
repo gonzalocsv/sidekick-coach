@@ -34,12 +34,14 @@ protected, and what every release has to respect.
 10. **Audio is temporary.** While a meeting runs, and while its summary is made, the app writes 16 kHz WAVs (your side and theirs) to a temporary folder in Sidekick's data folder. They exist only for the after-meeting steps: grouping voices on
    this Mac  and the more accurate transcript (which sends the audio to your own Gemini key). The folder is deleted as soon as those steps finish, also when one of them fails, and right
    away when a meeting is discarded or too short to summarize. Turning on recording (or "Record this call" in the menu-bar
-   menu) is the only way to keep meeting audio; it is then saved to your recordings folder. If the app quits mid-meeting, the folder can remain until
-   you delete it.
+   menu) is the only way to keep meeting audio; it is then saved to your recordings folder. If the app quits or crashes mid-meeting, the next launch
+   finishes that meeting's after-meeting steps and then deletes the folder; a folder no meeting needs any more is deleted at launch.
 
 11. **People files change only where you change them.** Starring someone, a category or a group changes that one
    line in the person file's header; nothing else in the file moves. Saving a person keeps every header line the app
    doesn't know about. The Internal helper writes nothing until you click it, and never changes a category you set.
+   Confirming a speaker's name adds the spelling the call app showed to that person's `aliases:` line, the same way:
+   only that line is added or changed, only in a file that already exists, and the body stays byte for byte.
 12. **Speaker names you set are never overwritten.** "Re-identify speakers" replaces only unnamed lines and "Name?"
    guesses. Names from the call, an import or you stay, and "Not <name>" is remembered for those lines. If the AI call
    fails, nothing changes.

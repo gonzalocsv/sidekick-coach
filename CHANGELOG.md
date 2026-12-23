@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.2.0 — 2026-12-23
+
+### Something to sharpen, even in a clean round
+- A "Good" move means right direction, could be sharper. The review now gives the sharper version when there is a
+  concrete one (the owner or date it lacked, the one question that pins it down), marked "Sharper". It never makes a
+  gap up to fill the slot: no sharper version means no line. The score shows "N to sharpen" under "to improve", and
+  "Could be better" lists these moves after the mistakes. Grades and accuracy don't change. Run Re-review on an
+  older meeting to get them.
+
+### Who spoke
+- The Review tab shows how the talking was split: you against everyone else, then each person, as a share of the
+  words said. It counts words, not seconds, because a line's time includes its pauses and both sides can talk at
+  once. Lines you said while muted aren't counted, and an unconfirmed "Name?" counts with that person.
+
+### A calmer "review ready"
+- A finished review is now one card: the score, then each achievement and path step coming in one after another,
+  with buttons to open the review or your achievements. It stays while your pointer is on it and closes with ×. Every
+  other notice slides in and out without making the ones around it jump.
+
+### Lower transcription cost, newer models
+- Live transcription moves to Gemini Transcribe Live 1 and the after-meeting pass to Gemini Transcribe 1, Google's
+  newer speech models. Google reports a lower error rate for both (2.2 % vs 2.6 % for the after-meeting model), at
+  about 30 % less per minute. If your key can't use them yet, Sidekick falls back to the previous models.
+- The meeting cost now uses Google's current prices: live transcription was counted at about half its real price.
+  Google's 1 January 2027 price change for 3.6 and 3.8 Flash (twice the per-token price) is applied from that day.
+
 ## 1.1.0 — 2026-12-22
 
 ### The right name on every line
